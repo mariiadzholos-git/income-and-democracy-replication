@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experiment: why did the answer flip?</title>
+  <meta name="description" content="Switch the comparisons on and off and see how the link between income and democracy changes.">
+  <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="visually-hidden" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="6" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M9 16l5 6L26 6" fill="none" stroke="#f2479a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-team>Empirical Methods: Problem Set 4</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="experiment.html" aria-current="page">Experiment</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="band band-blue band-head">
+      <div class="wrap page-head">
+        <h1 class="display">Why did the answer flip?</h1>
+        <p class="lede">Tick the boxes to choose what the comparison takes into account. The chart and the regression table change together.</p>
+        <span class="scribble" aria-hidden="true">try the yellow box first!</span>
+      </div>
+      <svg class="wave to-paper" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 180 62 360 0 540 28 S 900 62 1080 30 S 1350 2 1440 26 V60 H0 Z"/></svg>
+    </section>
+
+    <section class="band band-paper lab-band">
+    <div class="wrap">
+
+      <div class="mode-switch">
+        <span class="label">Time span</span>
+        <div class="segmented" role="group" aria-label="Choose the time span">
+          <button type="button" data-mode="panel" aria-pressed="true">1960&#8211;2000, every five years</button>
+          <button type="button" data-mode="history" aria-pressed="false">1500&#8211;2000, five centuries</button>
+        </div>
+      </div>
+
+      <!-- ======================= CONTROLS + CHART ======================= -->
+      <div class="lab">
+        <div class="controls card">
+          <!-- Five-year panel -->
+          <div data-for="panel">
+            <h3>Take into account</h3>
+            <div class="control-group">
+              <label class="check">
+                <input type="checkbox" data-var="d" checked>
+                <span class="box"></span>
+                <span class="text"><strong>How democratic the country already was</strong><span>Its democracy score five years earlier. Democracy changes slowly, so this matters a lot.</span></span>
+              </label>
+              <label class="check">
+                <input type="checkbox" data-var="y" checked>
+                <span class="box"></span>
+                <span class="text"><strong>World-wide trends</strong><span>Waves that hit every country in the same years, like the spread of democracy after the Cold War.</span></span>
+              </label>
+            </div>
+            <div class="history-box">
+              <span class="scribble scribble-tick" aria-hidden="true">tick me!<svg viewBox="0 0 42 40"><path d="M30 2 C 34 14, 30 26, 14 36 M14 36 l 11 0 M14 36 l 4 -10"/></svg></span>
+              <h3>What Lipset&#8217;s comparison leaves out</h3>
+              <p>Tick this and watch the line go flat.</p>
+              <label class="check">
+                <input type="checkbox" data-var="c">
+                <span class="box"></span>
+                <span class="text"><strong>Each country&#8217;s own history</strong><span>Compare each country only with itself over time. Everything permanent about it drops out: colonial past, religion, geography.</span></span>
+              </label>
+            </div>
+            <div class="presets">
+              <button type="button" data-preset="d1y1c0"><i class="dot-key" style="background:var(--pink)"></i>Compare countries (Lipset)</button>
+              <button type="button" data-preset="d1y1c1"><i class="dot-key" style="background:var(--blue)"></i>Each country with itself (Acemoglu)</button>
+            </div>
+          </div>
+
+          <!-- 500-year changes -->
+          <div data-for="history" hidden>
+            <p class="small">Each dot is a country. Both axes show how much it changed between 1500 and 2000. These history factors are actual variables in the authors&#8217; data.</p>
+            <div class="history-box">
+              <span class="scribble scribble-tick" aria-hidden="true">tick these!<svg viewBox="0 0 42 40"><path d="M30 2 C 34 14, 30 26, 14 36 M14 36 l 11 0 M14 36 l 4 -10"/></svg></span>
+              <h3>What Lipset&#8217;s comparison leaves out</h3>
+              <p>Tick the historical factors one by one.</p>
+              <label class="check">
+                <input type="checkbox" data-var="e">
+                <span class="box"></span>
+                <span class="text"><strong>Limits on rulers at independence</strong><span>How constrained the first government was when the country became independent.</span></span>
+              </label>
+              <label class="check">
+                <input type="checkbox" data-var="i">
+                <span class="box"></span>
+                <span class="text"><strong>Year of independence</strong><span>When the country became independent.</span></span>
+              </label>
+              <label class="check">
+                <input type="checkbox" data-var="r">
+                <span class="box"></span>
+                <span class="text"><strong>Religion</strong><span>Shares of Catholics, Muslims and Protestants in the population.</span></span>
+              </label>
+            </div>
+            <div class="presets">
+              <button type="button" data-preset="e0i0r0"><i class="dot-key" style="background:var(--pink)"></i>No history</button>
+              <button type="button" data-preset="e1i1r1"><i class="dot-key" style="background:var(--blue)"></i>All history (as in the paper)</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="readout" aria-live="polite">
+            <div class="num-pill" id="num-pill">
+              <span class="num" id="coef">0.072</span>
+              <span class="num-label" id="coef-label">Effect of income on democracy</span>
+            </div>
+            <div class="call">
+              <span class="badge" id="badge"></span>
+              <span class="plain" id="plain"></span>
+            </div>
+          </div>
+          <figure class="card chart-frame">
+            <div id="lab-chart" class="chart"></div>
+            <figcaption class="small" id="chart-note" style="margin:0.25rem 0 0.5rem"></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- ======================= REGRESSION TABLE ======================= -->
+      <section class="table-section" aria-labelledby="table-title">
+        <div class="section-head">
+          <h2 id="table-title">The regression behind the chart</h2>
+          <div class="segmented" role="tablist" aria-label="Choose a table">
+            <button type="button" role="tab" data-tab="model" aria-selected="true">Your model</button>
+            <button type="button" role="tab" data-tab="iv" aria-selected="false">Other methods</button>
+            <button type="button" role="tab" data-tab="update" aria-selected="false">Newer data, to 2025</button>
+          </div>
+        </div>
+        <p class="small" id="table-intro"></p>
+        <div class="reg-table-wrap card table-card" role="tabpanel">
+          <table class="reg" id="reg-table"></table>
+        </div>
+      </section>
+
+    </div>
+    <svg class="wave to-mint" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 C 240 0 420 60 720 32 S 1200 0 1440 34 V60 H0 Z"/></svg>
+    </section>
+
+    <section class="band band-mint money-band" aria-labelledby="money-title">
+    <div class="wrap">
+      <!-- ======================= MONEY TEST ======================= -->
+      <div class="money-section">
+        <div class="section-head"><h2 id="money-title">The money test</h2></div>
+        <p class="money-intro">Imagine a country where the average person earns <strong>$2,000 a year</strong> and the democracy score is <strong>30 out of 100</strong>. Make it richer. Both views agree on the money. They disagree on how much democracy comes with it.</p>
+        <div class="money">
+          <div class="money-controls card">
+            <h3 class="money-step"><span class="step-num">1</span>Make the country richer</h3>
+            <div class="slider-row">
+              <span class="scribble scribble-drag" aria-hidden="true">drag the coin!</span>
+              <label for="money">Income per person <output id="money-out" for="money">$4,000</output></label>
+              <input type="range" id="money" min="0" max="3" step="0.01" value="1" aria-valuetext="2 times richer, $4,000 per person">
+              <div class="slider-scale" aria-hidden="true"><span>Today</span><span>2&#215;</span><span>4&#215;</span><span>8&#215;</span></div>
+            </div>
+
+            <h3 class="money-step"><span class="step-num">2</span>How democratic does it become?</h3>
+            <div class="meter" id="meter-pooled">
+              <div class="meter-head">
+                <span><strong>If Lipset were right</strong><span class="meter-sub">Comparing rich and poor countries</span></span>
+                <output></output>
+              </div>
+              <div class="track"><div class="start"></div><div class="gain"></div><div class="start-mark"></div></div>
+            </div>
+            <div class="meter" id="meter-fe">
+              <div class="meter-head">
+                <span><strong>What Acemoglu and coauthors find</strong><span class="meter-sub">Comparing each country with itself</span></span>
+                <output></output>
+              </div>
+              <div class="track"><div class="start"></div><div class="gain"></div><div class="start-mark"></div></div>
+            </div>
+            <div class="meter-key"><span><i style="background:#c9c7e0"></i>Democracy today: 30</span><span><i style="background:var(--pink)"></i><i style="background:var(--blue)"></i>Extra democracy predicted</span></div>
+
+            <p class="money-verdict" id="money-verdict" aria-live="polite"></p>
+
+            <details class="formula">
+              <summary>How we calculate this</summary>
+              <p id="formula"></p>
+              <p>These are long-run predictions: the full effect once the extra income has had time to work through, which takes a few decades. The starting values ($2,000 and a score of 30) are only an example; changing them does not change the gap between the two views.</p>
+            </details>
+          </div>
+          <div class="pile-frame card" id="pile">
+            <canvas aria-hidden="true"></canvas>
+            <div class="pile-caption">Extra income per person<strong id="pile-out">$2,000</strong></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <svg class="wave to-paper" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 180 62 360 0 540 28 S 900 62 1080 30 S 1350 2 1440 26 V60 H0 Z"/></svg>
+    </section>
+
+    <section class="band band-paper">
+    <div class="wrap">
+      <!-- ======================= EXAM QUESTIONS (placeholders) ======================= -->
+      <section class="questions-section" id="questions" aria-labelledby="questions-title">
+        <div class="section-head"><h2 id="questions-title">Test yourself</h2></div>
+        <p>Three exam-style questions on the paper (16 points in total), from warm-up to hard. Try each one before you open the solution. The buttons take you to the matching chart or table above.</p>
+
+        <div class="card model-card">
+          <h3>The setup</h3>
+          <p>Acemoglu et al. (2008) investigate whether higher income per capita leads to more democracy. Consider their baseline model with country and year fixed effects:</p>
+          <div class="math-block">\[ d_{it} = \alpha\, d_{i,t-1} + \gamma\, y_{i,t-1} + \mu_t + \delta_i + u_{it}, \]</div>
+          <p>where \(d_{it}\) is the Freedom House democracy score (between 0 and 1), \(y_{i,t-1}\) is lagged log GDP per capita, \(\mu_t\) and \(\delta_i\) are year and country fixed effects, and \(u_{it}\) is the error term. The parameter of interest is \(\gamma\). The data are observed at five-year intervals from 1960 to 2000.</p>
+        </div>
+
+        <div class="questions">
+          <!-- Question 1 -->
+          <article class="question-card">
+            <div class="q-head">
+              <span class="q-num">1</span>
+              <div><h3>Interpreting the OLS results</h3><span class="q-level">Warm-up, 5 points</span></div>
+            </div>
+            <p>Consider the following results from Table 2 of the paper.</p>
+            <div class="mini-wrap">
+              <table class="mini">
+                <thead><tr><th scope="col">Regressor</th><th scope="col">(1) Pooled OLS</th><th scope="col">(2) Fixed effects OLS</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Lagged democracy</th><td>0.706 <span>(0.035)</span></td><td>0.379 <span>(0.051)</span></td></tr>
+                  <tr><th scope="row">Lagged log GDP per capita</th><td>0.072 <span>(0.010)</span></td><td>0.010 <span>(0.035)</span></td></tr>
+                  <tr><th scope="row">Country fixed effects</th><td>No</td><td>Yes</td></tr>
+                  <tr><th scope="row">Year fixed effects</th><td>Yes</td><td>Yes</td></tr>
+                  <tr><th scope="row">Observations</th><td>945</td><td>945</td></tr>
+                  <tr><th scope="row">Countries</th><td>150</td><td>150</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="source">Source: Acemoglu et al. (2008), Table 2, p. 816, columns (1)&#8211;(2), selected results. Country-clustered standard errors in parentheses.</p>
+            <ol class="parts">
+              <li><span class="part">(a)</span> <span class="pts">2 points</span> Consider first column (1). How would you interpret the estimated coefficient on log GDP per capita? What change in the democracy score is associated with a 10% increase in GDP per capita, holding the other regressors constant?</li>
+              <li><span class="part">(b)</span> <span class="pts">3 points</span> Is the estimated income coefficient statistically significant at the 5% level in both specifications? Based on the pooled OLS results alone, can we conclude that higher income causes countries to become more democratic? Briefly explain.</li>
+            </ol>
+            <div class="q-actions">
+              <button type="button" data-goto="d1y1c0"><i class="dot-key" style="background:var(--pink)"></i>Show column (1) in the chart</button>
+              <button type="button" data-goto="d1y1c1"><i class="dot-key" style="background:var(--blue)"></i>Show column (2) in the chart</button>
+            </div>
+            <details>
+              <summary>Show the suggested solution</summary>
+              <div class="solution">
+                <p><strong>(a)</strong> A 10% increase in GDP per capita is associated with an increase in the democracy score of approximately</p>
+                <div class="math-block">\[ \Delta d \approx 0.072 \times 0.10 = 0.0072, \]</div>
+                <p>holding lagged democracy and year effects constant. This is about 0.72 percentage points on the 0&#8211;1 scale. The exact log-change calculation is \(0.072 \ln(1.10) \approx 0.00686\).</p>
+                <p><strong>(b)</strong> We test \(H_0: \gamma = 0\) against \(H_1: \gamma \neq 0\).</p>
+                <div class="math-block">\[ t_{OLS} = \frac{0.072}{0.010} = 7.2, \qquad t_{FE} = \frac{0.010}{0.035} \approx 0.29. \]</div>
+                <p>Using the approximate two-sided 5% critical value of 1.96, we reject the null for pooled OLS but fail to reject it for fixed effects OLS. Statistical significance does not imply causality. Omitted variables or reverse causality could violate Assumption 2 (conditional mean zero error).</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- Question 2 -->
+          <article class="question-card">
+            <div class="q-head">
+              <span class="q-num">2</span>
+              <div><h3>Omitted variable bias and fixed effects</h3><span class="q-level">Harder, 5 points</span></div>
+            </div>
+            <p>Suppose that historical institutional characteristics, such as early constraints on executive power, have a positive effect on democracy. Assume that these characteristics are time-invariant and positively related to income, conditional on the other regressors.</p>
+            <ol class="parts">
+              <li><span class="part">(a)</span> <span class="pts">3 points</span> If we omit these characteristics from the pooled OLS regression, what kind of bias would you expect on the estimated income coefficient? Use the omitted variable bias formula to support your answer, assuming no other sources of bias.</li>
+              <li><span class="part">(b)</span> <span class="pts">2 points</span> Would including country fixed effects solve this particular problem? Explain why and discuss whether your reasoning is consistent with the results in columns (1) and (2) of Table 2.</li>
+            </ol>
+            <div class="q-actions">
+              <button type="button" data-goto="flip"><i class="dot-key" style="background:var(--blue)"></i>Watch the line go flat</button>
+              <button type="button" data-goto="e1i1r1"><i class="dot-key" style="background:var(--yellow)"></i>Add history in the 500-year data</button>
+            </div>
+            <details>
+              <summary>Show the suggested solution</summary>
+              <div class="solution">
+                <p><strong>(a)</strong> We would expect an upward bias. Let \(H_i\) denote the omitted historical characteristic and \(\theta\) its effect on democracy. The omitted variable bias is</p>
+                <div class="math-block">\[ \operatorname{plim}(\hat{\gamma}_{OLS}) - \gamma = \theta\, \frac{\operatorname{Cov}(\tilde{y}, \tilde{H})}{\operatorname{Var}(\tilde{y})}, \]</div>
+                <p>where the tildes denote variables residualized with respect to the other included regressors. Since \(\theta &gt; 0\) and \(\operatorname{Cov}(\tilde{y}, \tilde{H}) &gt; 0\), the bias is positive. Pooled OLS attributes part of the effect of historical institutions to income, overestimating its causal effect under the stated assumptions.</p>
+                <p><strong>(b)</strong> Yes. Country fixed effects absorb time-invariant characteristics that enter the model additively. The fixed effects estimator uses within-country variation over time rather than differences in levels across countries. The decline from 0.072 to 0.010 is consistent with upward omitted variable bias in pooled OLS, but does not prove that this is the only explanation.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- Question 3 -->
+          <article class="question-card">
+            <div class="q-head">
+              <span class="q-num">3</span>
+              <div><h3>Instrumental variables</h3><span class="q-level">Hardest: challenges an assumption, 6 points</span></div>
+            </div>
+            <p>Even after including country fixed effects, the authors are concerned about the potential endogeneity of income. They propose using the income of a country&#8217;s trading partners as an instrument:</p>
+            <div class="math-block">\[ Z_{i,t-1} = \sum_{j \neq i} v_{ij}\, Y_{j,t-1}, \]</div>
+            <p>where \(v_{ij}\) is the time-invariant trade weight between countries \(i\) and \(j\) (bilateral trade as a share of country \(i\)&#8217;s GDP, measured over 1980&#8211;1989), and \(Y_{j,t-1}\) is the lagged log total GDP of country \(j\). Consider the following results from column (5) of Table 6 of the paper.</p>
+            <div class="mini-wrap">
+              <table class="mini">
+                <thead><tr><th scope="col">Regressor</th><th scope="col">Coefficient</th><th scope="col">Standard error</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">First stage: trade-weighted log GDP</th><td>0.421</td><td>0.082</td></tr>
+                  <tr><th scope="row">Second stage: log GDP per capita</th><td>&#8722;0.120</td><td>0.105</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="source">Source: Acemoglu et al. (2008), Table 6, p. 826, column (5), selected results. Both stages include lagged democracy, country and year fixed effects. Standard errors are clustered by country.</p>
+            <ol class="parts">
+              <li><span class="part">(a)</span> <span class="pts">3 points</span> What are the two conditions that an instrumental variable must satisfy? Using economic intuition and the first-stage results, discuss whether the relevance condition is likely to be satisfied.</li>
+              <li><span class="part">(b)</span> <span class="pts">3 points</span> Suppose that countries are not only economically influenced by their trading partners but also politically influenced by them. Could this represent a problem for the validity of the instrument? Explain which IV condition might be violated and why.</li>
+            </ol>
+            <div class="q-actions">
+              <button type="button" data-goto="iv"><i class="dot-key" style="background:var(--yellow)"></i>Open the instrument results in the table</button>
+            </div>
+            <details>
+              <summary>Show the suggested solution</summary>
+              <div class="solution">
+                <p><strong>(a)</strong> A valid instrument must satisfy relevance, \(\operatorname{Cov}(\tilde{Z}, \tilde{y}) \neq 0\), and exogeneity, \(\operatorname{Cov}(\tilde{Z}, \tilde{u}) = 0\), after accounting for the included controls and fixed effects. In particular, the exclusion restriction requires the instrument to affect democracy only through domestic income.</p>
+                <p>When trading partners become richer, they may import more, increasing domestic economic activity. The first-stage statistic is \(t = 0.421 / 0.082 \approx 5.13\). With one excluded instrument, the corresponding clustered Wald statistic is \(t^2 \approx 26.4\). This supports relevance and exceeds the usual first-stage rule of thumb of 10, though that threshold is only a heuristic with clustered errors. It does not establish exogeneity.</p>
+                <p><strong>(b)</strong> Yes. The exclusion restriction could be violated if richer trading partners are also more democratic and influence domestic democracy through political pressure, diplomatic relations or the spread of political ideas. In that case, the instrument may be correlated with an omitted determinant of democracy, making the IV estimator inconsistent.</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </section>
+    </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><span data-team>Empirical Methods: Problem Set 4</span>. Estimates computed from the authors&#8217; replication data.</p>
+      <p><a href="about.html">Sources and replication code</a></p>
+    </div>
+  </footer>
+
+  <script src="vendor/d3.min.js"></script>
+  <script src="data/panel.js"></script>
+  <script src="data/history.js"></script>
+  <script src="js/site.js"></script>
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/katex/contrib/auto-render.min.js"></script>
+  <script src="js/experiment.js"></script>
+</body>
+</html>

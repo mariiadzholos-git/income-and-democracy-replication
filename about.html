@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About: paper, data and replication code</title>
+  <meta name="description" content="Sources, data and replication code behind this site.">
+  <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="visually-hidden" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="6" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M9 16l5 6L26 6" fill="none" stroke="#f2479a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-team>Empirical Methods: Problem Set 4</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="experiment.html">Experiment</a>
+        <a href="about.html" aria-current="page">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="band band-blue band-head">
+      <div class="wrap page-head">
+        <h1 class="display">Where the numbers come from</h1>
+        <p class="lede">Everything on this site is computed from the authors&#8217; own replication data. Here is the original paper, the data and our code, so you can check every number yourself.</p>
+      </div>
+      <svg class="wave to-paper" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 180 62 360 0 540 28 S 900 62 1080 30 S 1350 2 1440 26 V60 H0 Z"/></svg>
+    </section>
+
+    <section class="band band-paper">
+    <div class="wrap">
+
+      <div class="about-grid">
+        <ul class="resource-list">
+          <li class="sticker">
+            <h3>The paper</h3>
+            <p>Acemoglu, D., Johnson, S., Robinson, J. A. and Yared, P. (2008). Income and Democracy. <em>American Economic Review</em>, 98(3), 808&#8211;842.</p>
+            <div class="links"><a href="https://doi.org/10.1257/aer.98.3.808">Read the paper</a></div>
+          </li>
+          <li class="sticker">
+            <h3>Original replication package</h3>
+            <p>The authors&#8217; data and code, published by the American Economic Association.</p>
+            <div class="links"><a href="https://doi.org/10.3886/E113251V1">Open the replication package</a></div>
+          </li>
+          <li class="sticker">
+            <h3>Our replication code</h3>
+            <p>Stata scripts that reproduce the paper&#8217;s main tables and figures, plus our update with data to 2025. Run <code>main.do</code> to rebuild everything.</p>
+            <div class="links"><a data-code-link href="#">View the code on GitHub</a></div>
+          </li>
+          <li class="sticker">
+            <h3>Data</h3>
+            <p>Democracy: Freedom House Political Rights Index (1960&#8211;2000) and Polity IV (500-year changes). Income: Penn World Table 6.1 and Maddison (2003).</p>
+            <p>Our update: V-Dem Electoral Democracy Index, version 16, and Penn World Table 11.0.</p>
+          </li>
+          <li class="sticker">
+            <h3>How this site was built</h3>
+            <p>Plain HTML, CSS and JavaScript with the D3 charting library, hosted on GitHub Pages. The script <code>scripts/prep_data.py</code> computes every estimate shown on the experiment page from the replication data. We used AI tools for the technical parts, as the course encourages.</p>
+          </li>
+        </ul>
+
+        <figure class="preview" style="margin:0">
+          <a class="paper-cover" href="https://doi.org/10.1257/aer.98.3.808" aria-label="Read the original paper, Income and Democracy, on the American Economic Association website">
+            <span class="pc-journal">American Economic Review</span>
+            <span class="pc-issue">Vol. 98, No. 3, June 2008, pages 808&#8211;842</span>
+            <span class="pc-title">Income and Democracy</span>
+            <span class="pc-authors">By Daron Acemoglu, Simon Johnson, James A. Robinson and Pierre Yared</span>
+            <span class="pc-cols" aria-hidden="true"><span class="pc-col"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span><span class="pc-col"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span>
+            <span class="pc-cta">Read the paper</span>
+          </a>
+          <figcaption>The original paper. Opens on the American Economic Association&#8217;s website.</figcaption>
+        </figure>
+      </div>
+    </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><span data-team>Empirical Methods: Problem Set 4</span>.</p>
+      <p><a href="index.html">Back to the start</a></p>
+    </div>
+  </footer>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Does higher income make a country more democratic?</title>
+  <meta name="description" content="An interactive guide to Acemoglu, Johnson, Robinson and Yared (2008), Income and Democracy.">
+  <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="visually-hidden" href="#main">Skip to content</a>
+
+  <!-- Shapes reused by the floating decorations -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="coin" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#ffd23f" stroke="#15123a" stroke-width="3"/><circle cx="30" cy="30" r="19" fill="none" stroke="#d9a400" stroke-width="2"/><text x="30" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="22" fill="#15123a">$</text></symbol>
+    <symbol id="ballot" viewBox="0 0 60 72"><rect x="3" y="3" width="54" height="66" rx="6" fill="#fff" stroke="#15123a" stroke-width="3"/><rect x="11" y="14" width="13" height="13" rx="2" fill="none" stroke="#15123a" stroke-width="2.5"/><path d="M12 20l5 6 11-15" fill="none" stroke="#f2479a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 20h18M11 40h37M11 49h37M11 58h24" stroke="#c9c7e0" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="bill" viewBox="0 0 92 48"><rect x="2.5" y="2.5" width="87" height="43" rx="6" fill="#8fd19e" stroke="#15123a" stroke-width="3"/><rect x="9" y="9" width="74" height="30" rx="3" fill="none" stroke="#2f7a46" stroke-width="2"/><circle cx="46" cy="24" r="11" fill="#e6f7ea" stroke="#2f7a46" stroke-width="2"/><text x="46" y="31" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="17" fill="#15123a">$</text></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="6" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M9 16l5 6L26 6" fill="none" stroke="#f2479a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-team>Empirical Methods: Problem Set 4</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="experiment.html">Experiment</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero band band-blue">
+      <div class="floaties" aria-hidden="true">
+        <svg class="floaty" style="--s:58px;top:9%;left:3%;--r:-14deg;--t:6s"><use href="#coin"/></svg>
+        <svg class="floaty hide-sm" style="--s:70px;bottom:16%;left:38%;--r:12deg;--t:8s;--d:-2s"><use href="#ballot"/></svg>
+        <svg class="floaty hide-sm" style="--s:96px;top:7%;left:52%;--r:-8deg;--t:7s;--d:-1s"><use href="#bill"/></svg>
+        <svg class="floaty" style="--s:46px;bottom:12%;right:4%;--r:10deg;--t:6.5s;--d:-3s"><use href="#coin"/></svg>
+        <svg class="floaty hide-sm" style="--s:84px;bottom:26%;left:4%;--r:9deg;--t:9s;--d:-4s"><use href="#bill"/></svg>
+        <svg class="floaty hide-sm" style="--s:40px;top:46%;right:2%;--r:-6deg;--t:7.5s;--d:-1.5s"><use href="#coin"/></svg>
+      </div>
+      <div class="wrap">
+        <div>
+          <h1 class="display">Does higher income make a country more democratic?</h1>
+          <p class="lede">The countries that are rich are mostly the same ones that are free. But does getting richer actually <em>cause</em> a country to become more democratic?</p>
+          <div class="ballot-options" role="group" aria-label="Two answers">
+            <a class="ballot-option sticker" href="#yes"><span class="box"></span>Yes</a>
+            <a class="ballot-option sticker" href="#no"><span class="box"></span>No</a>
+          </div>
+          <a class="scroll-cue" href="#yes">Scroll to see who voted what <span aria-hidden="true">&#8595;</span></a>
+        </div>
+
+        <div class="globe-panel">
+          <div class="globe-wrap">
+            <svg id="globe" viewBox="0 0 520 520" role="img" aria-label="Globe showing democracy and income by country in the 1990s"></svg>
+            <span class="scribble scribble-globe" aria-hidden="true">spin me!<svg viewBox="0 0 60 50"><path d="M50 4 C 40 22, 24 30, 8 40 M8 40 l 12 -2 M8 40 l 3 -11"/></svg></span>
+          </div>
+          <div class="globe-controls">
+            <div class="segmented" role="group" aria-label="Colour the map by">
+              <button type="button" data-metric="dem" aria-pressed="true">Democracy</button>
+              <button type="button" data-metric="inc" aria-pressed="false">Income per person</button>
+            </div>
+            <div class="legend" id="globe-legend" aria-hidden="true">
+              <div class="ramp"></div>
+              <div class="ends"><span class="lo"></span><span class="hi"></span></div>
+              <span class="nodata"><i></i>No data</span>
+            </div>
+            <p class="globe-hint">Flip between the two maps: the same countries light up on both. Hover for numbers. Averages for 1990&#8211;1999.</p>
+          </div>
+        </div>
+      </div>
+      <svg class="wave to-yellow" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 180 62 360 0 540 28 S 900 62 1080 30 S 1350 2 1440 26 V60 H0 Z"/></svg>
+    </section>
+
+    <!-- ============================== 1959: YES ============================== -->
+    <section class="chapter band band-yellow" id="yes">
+      <div class="wrap">
+        <div>
+          <p class="year">1959</p>
+          <p class="stamp sticker is-yes tick-on-view"><span class="box"></span>Yes!</p>
+          <p class="who"><span class="chip pink">Lipset</span> Seymour Martin Lipset, sociologist</p>
+          <p>Lipset noticed that richer countries were far more likely to be democracies. His story: as countries get richer, people get more educated, a middle class grows, and citizens start demanding a say.</p>
+          <p>This idea, called modernization theory, shaped how economists and policymakers thought about development for decades.</p>
+        </div>
+        <figure class="card chart-frame">
+          <h3>Richer countries are more democratic</h3>
+          <p class="small" style="margin-bottom:0.5rem">Each dot is one country. Democracy score (0 to 100) against income per person, averaged over 1990&#8211;1999.</p>
+          <div id="scatter" class="chart"></div>
+          <figcaption class="small" id="scatter-note" style="margin-top:0.5rem"></figcaption>
+        </figure>
+      </div>
+      <svg class="wave to-ink" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 C 240 0 420 60 720 32 S 1200 0 1440 34 V60 H0 Z"/></svg>
+    </section>
+
+    <!-- ============================== 2008: NO ============================== -->
+    <section class="chapter band band-ink" id="no">
+      <div class="wrap">
+        <div>
+          <p class="year">2008</p>
+          <p class="stamp sticker is-no tick-on-view"><span class="box"></span>No!</p>
+          <p class="who"><span class="chip blue">Acemoglu</span> Daron Acemoglu, Simon Johnson, James A. Robinson and Pierre Yared, economists</p>
+          <p>They agree the pattern is real. But they argue it does not show that money causes democracy. Rich democracies and poor dictatorships differ in many other ways: their history, how they were colonised, their religion. Those differences could drive both income and democracy.</p>
+          <p class="small">Three of the authors later shared the 2024 Nobel Memorial Prize in Economic Sciences for their work on how institutions shape prosperity.</p>
+        </div>
+        <div>
+          <div class="side-cards">
+            <div class="side-card pink">
+              <span class="chip pink">Lipset</span>
+              <h3>Compare rich countries with poor countries</h3>
+              <p>This picks up everything that makes rich and poor countries different, not only their money.</p>
+            </div>
+            <div class="side-card blue">
+              <span class="chip blue">Acemoglu and coauthors</span>
+              <h3>Compare each country with itself</h3>
+              <p>Does a country become more democratic in the years when it is richer than usual? Asked this way, the link disappears.</p>
+            </div>
+          </div>
+          <a class="button" href="experiment.html">Find out why the answers differ</a>
+        </div>
+      </div>
+      <svg class="wave to-mint" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C 200 4 460 58 700 30 S 1180 2 1440 30 V60 H0 Z"/></svg>
+    </section>
+
+    <!-- ============================== SUMMARY ============================== -->
+    <section class="band band-mint summary-section" id="summary">
+      <div class="wrap">
+        <h2>The paper in short</h2>
+        <div class="summary-grid">
+          <article class="card summary-card">
+            <span class="chip yellow">The question</span>
+            <p>The paper&#8217;s main research question is simple: does higher income cause democracy? Rich countries are almost always democracies, but this doesn&#8217;t prove that income causes democracy, since there could be other factors, such as a country&#8217;s history, that could explain both.</p>
+          </article>
+          <article class="card summary-card">
+            <span class="chip yellow">How they answer it</span>
+            <p>To separate cause from coincidence, the authors use two main methods. First, they follow each country&#8217;s income and democracy over time, so that they can compare a country with itself. This way, fixed characteristics like colonial history or religion cannot influence the result.</p>
+            <p>Second, they look for outside factors that should affect democracy only through income: past savings rates and the income of trading partners.</p>
+          </article>
+          <article class="card summary-card">
+            <span class="chip yellow">What they find</span>
+            <p>In all their main tests, they find no sign that higher income leads to more democracy. They suggest that today&#8217;s link between income and democracy probably comes from countries that long ago set out on different development paths.</p>
+            <p>The authors also add that an effect of income over much longer periods cannot be ruled out.</p>
+          </article>
+        </div>
+        <p class="update-note sticker"><span class="chip blue">Our update</span>Re-running the main test with newer data up to 2025 gives the same answer: no clear effect of income on democracy. <a href="experiment.html#newer-data">See the numbers</a></p>
+      </div>
+      <svg class="wave to-ink" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 180 62 360 0 540 28 S 900 62 1080 30 S 1350 2 1440 26 V60 H0 Z"/></svg>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><span data-team>Empirical Methods: Problem Set 4</span>. Based on Acemoglu, Johnson, Robinson and Yared (2008), <em>Income and Democracy</em>.</p>
+      <p><a href="about.html">Sources and replication code</a></p>
+    </div>
+  </footer>
+
+  <script src="vendor/d3.min.js"></script>
+  <script src="vendor/topojson-client.min.js"></script>
+  <script src="data/world.js"></script>
+  <script src="data/worldmap.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
